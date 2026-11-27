@@ -1,0 +1,182 @@
+Issue id,Issue Type,Summary,Description,Parent id,Labels,Labels,Status,Priority
+E1,Epic,Authentication and authorization,"Accounts for students and advisors, login, and access rules.",,,,Done,Medium
+E2,Epic,Group and project management,"Groups of at most two students, one project per group with an advisor.",,,,Done,Medium
+E3,Epic,Meeting scheduling,Advisor availability slots and meeting requests.,,,,Done,Medium
+E4,Epic,Task tracking,"Tasks with description and due date, task status and progress.",,,,Done,Medium
+E5,Epic,Submission and feedback,"File submissions with versions, review and feedback history.",,,,Done,Medium
+E6,Epic,Testing and quality,"Test plan, unit/integration/system tests, static testing, bugs, UAT.",,,,In Progress,Medium
+E7,Epic,Project setup and design,"Requirements, UML design, database, repository and integrations.",,,,Done,Medium
+S1,Story,As a user I want to register as a student or advisor,"Acceptance criteria:
+- Student registers with student number, name, email, password
+- Duplicate email or student number gives 409
+- Invalid email or password shorter than 8 characters gives 422
+- Names made only of spaces are rejected
+
+Requirements: FR-AUTH-01
+Verified by tests: TC-I01, TC-I02, TC-I03, TC-I04, TC-I61",E1,sprint-5,user-story,Done,Medium
+S2,Story,As a user I want to log in and log out securely,"Acceptance criteria:
+- Correct credentials and role return a token
+- Wrong password and unknown email give the same 401 message
+- Passwords are stored hashed
+- Tokens expire after 8 hours; logout invalidates the token
+
+Requirements: FR-AUTH-02, NFR-02, NFR-03
+Verified by tests: TC-I05, TC-I06, TC-I07, TC-I08, TC-I09, TC-I10",E1,sprint-5,user-story,Done,Medium
+S3,Story,As a student I want my group's records to be private,"Acceptance criteria:
+- A student gets 403 for another group's group, tasks, progress, submissions and files
+- An advisor only sees and manages groups assigned to them
+- Role-only actions return 403 for the other role
+
+Requirements: FR-AUTH-03, FR-AUTH-04, FR-AUTH-05
+Verified by tests: TC-I20, TC-I21, TC-I22, TC-I24, TC-I43, TC-I54",E1,sprint-5,user-story,Done,Medium
+S4,Story,As a student I want to create a group,"Acceptance criteria:
+- Creator becomes the first member
+- A student already in a group cannot create another (409)
+
+Requirements: FR-GRP-01, BR-02
+Verified by tests: TC-I12, TC-I15, TC-U03",E2,sprint-5,user-story,Done,Medium
+S5,Story,As a student I want to join a classmate's group,"Acceptance criteria:
+- Second student can join
+- Third student gets 409 group_full
+- Unknown group gives 404
+
+Requirements: FR-GRP-02, BR-01
+Verified by tests: TC-I13, TC-I14, TC-I16, TC-U01, TC-U02",E2,sprint-5,user-story,Done,Medium
+S6,Story,As a student I want to register our project and choose an advisor,"Acceptance criteria:
+- Member creates the project with title, description and advisor
+- Second project gives 409
+- Unknown advisor gives 404
+- Member can edit title and description
+
+Requirements: FR-GRP-03, FR-GRP-04, BR-03
+Verified by tests: TC-I17, TC-I18, TC-I19, TC-I25, TC-U04",E2,sprint-5,user-story,Done,Medium
+S7,Story,As a user I want to see group details and my groups,"Acceptance criteria:
+- Student sees only their own group
+- Advisor sees only groups assigned to them
+
+Requirements: FR-GRP-05
+Verified by tests: TC-I22, TC-I23",E2,sprint-5,user-story,Done,Medium
+S8,Story,As an advisor I want to publish my available meeting times,"Acceptance criteria:
+- Slot must start in the future and end after it starts
+- Overlapping slots give 409; touching slots allowed
+- Free slots can be deleted; booked or pending slots cannot
+
+Requirements: FR-MTG-01, BR-04, BR-05
+Verified by tests: TC-I26, TC-I27, TC-I28, TC-I29, TC-I42, TC-I62, TC-I64, TC-U05, TC-U06, TC-U07",E3,sprint-5,user-story,Done,Medium
+S9,Story,As a student I want to see my advisor's free slots,"Acceptance criteria:
+- Only the group advisor's future slots are listed, with a booked flag
+- Student without a project gets 400
+
+Requirements: FR-MTG-02
+Verified by tests: TC-I30, TC-I31",E3,sprint-5,user-story,Done,Medium
+S10,Story,As a student I want to request a meeting,"Acceptance criteria:
+- Request is created as PENDING
+- Booked or past slot is refused
+- Same group cannot request the same slot twice
+- Slots of other advisors are refused (403)
+
+Requirements: FR-MTG-03, BR-06, BR-07
+Verified by tests: TC-I32, TC-I33, TC-I34, TC-I36, TC-U08, TC-U09",E3,sprint-5,user-story,Done,Medium
+S11,Story,As an advisor I want to approve or reject meeting requests,"Acceptance criteria:
+- Approving books the slot and rejects other pending requests
+- Only PENDING requests can be decided
+- Other advisors get 403
+
+Requirements: FR-MTG-04, BR-06, BR-08
+Verified by tests: TC-I35, TC-I37, TC-I38, TC-I39, TC-U10",E3,sprint-5,user-story,Done,Medium
+S12,Story,As a student I want to cancel a pending meeting request,"Acceptance criteria:
+- Member can cancel a PENDING request
+- Other groups get 403
+- After cancelling the slot can be requested again
+
+Requirements: FR-MTG-05, FR-MTG-06
+Verified by tests: TC-I40, TC-I41",E3,sprint-5,user-story,Done,Medium
+S13,Story,As an advisor I want to assign tasks with a due date,"Acceptance criteria:
+- Task has title, description, due date; starts as TODO
+- Past due date gives 400
+- Only the group's advisor can assign tasks
+
+Requirements: FR-TSK-01, FR-TSK-03, BR-09
+Verified by tests: TC-I44, TC-I45, TC-I46, TC-U11",E4,sprint-5,user-story,Done,Medium
+S14,Story,As an advisor I want to edit or delete tasks,"Acceptance criteria:
+- Advisor edits title, description and due date
+- Task with submissions cannot be deleted (409)
+
+Requirements: FR-TSK-02, BR-15
+Verified by tests: TC-I47, TC-I48",E4,sprint-5,user-story,Done,Medium
+S15,Story,As a student I want to mark a task as started,"Acceptance criteria:
+- TODO -> IN_PROGRESS allowed
+- Students cannot set DONE
+
+Requirements: FR-TSK-04, BR-10
+Verified by tests: TC-I49, TC-U12",E4,sprint-5,user-story,Done,Medium
+S16,Story,As a user I want to see a group's progress,"Acceptance criteria:
+- Counts per status, percent done, overdue tasks, next due date
+
+Requirements: FR-TSK-05
+Verified by tests: TC-I50",E4,sprint-5,user-story,Done,Medium
+S17,Story,As a student I want to upload my work for a task,"Acceptance criteria:
+- Each upload is a new version
+- Late uploads are accepted and flagged
+- Empty or >10 MB files are refused
+- No upload after approval
+- Older unreviewed version becomes SUPERSEDED
+
+Requirements: FR-SUB-01, BR-11, BR-12, BR-16, NFR-04
+Verified by tests: TC-I51, TC-I52, TC-I53, TC-I56, TC-I63, TC-U13, TC-U14, TC-U15",E5,sprint-5,user-story,Done,Medium
+S18,Story,As an advisor I want to approve work or request a revision,"Acceptance criteria:
+- Only the latest unreviewed version can be reviewed
+- Revision request needs a comment
+- Approval sets the task to DONE
+- Other advisors get 403
+
+Requirements: FR-SUB-02, BR-13, BR-14
+Verified by tests: TC-I55, TC-I57, TC-I58, TC-U16, TC-U17",E5,sprint-5,user-story,Done,Medium
+S19,Story,As a user I want to see all versions and feedback,"Acceptance criteria:
+- History lists every version with its feedback, oldest first
+
+Requirements: FR-SUB-03, BR-15
+Verified by tests: TC-I55, TC-I63",E5,sprint-5,user-story,Done,Medium
+S20,Story,As a user I want to download a submitted file,"Acceptance criteria:
+- Exact uploaded bytes are returned as an attachment
+- File names cannot inject headers
+
+Requirements: FR-SUB-04, NFR-02
+Verified by tests: TC-I59, TC-I60",E5,sprint-5,user-story,Done,Medium
+T1,Task,Analyse the problem and stakeholders,"Problem statement, users, scope and out-of-scope (SRS 1.1-1.3).",E7,sprint-1,,Done,Medium
+T2,Task,Decide open business rules,"Meeting approval, late submissions, approved submissions etc. BR-01..BR-15 (SRS 1.4).",E7,sprint-1,,Done,Medium
+T3,Task,Write functional and non-functional requirements,"FR-AUTH, FR-GRP, FR-MTG, FR-TSK, FR-SUB, NFR-01..08 in docs/01_requirements.md.",E7,sprint-1,,Done,Medium
+T4,Task,Create epics and user stories with acceptance criteria in JIRA,Backlog with 7 epics and 20 stories; each story lists requirement and test IDs.,E7,sprint-1,,Done,Medium
+T5,Task,Use case diagram,docs/uml/01_use_case.mmd,E7,sprint-2,,Done,Medium
+T6,Task,Class diagram,docs/uml/02_class_diagram.mmd,E7,sprint-2,,Done,Medium
+T7,Task,"Sequence diagrams (meeting, submission)",docs/uml/04 and 05,E7,sprint-2,,Done,Medium
+T8,Task,State and activity diagrams,"docs/uml/06, 07, 08",E7,sprint-2,,Done,Medium
+T9,Task,Reorganise JIRA backlog into sprints,"Labels sprint-1..sprint-6, epics as parents.",E7,sprint-2,,Done,Medium
+T10,Task,Design the database (ER diagram),"docs/uml/03_er_diagram.mmd; students in their own table, dynamic group size.",E7,sprint-3,,Done,Medium
+T11,Task,Set up PostgreSQL with Docker,docker-compose.yml with postgres:16 and a separate test database (no SQLite).,E7,sprint-3,,Done,Medium
+T12,Task,Create tables from the models,SQLAlchemy models in app/models.py; tables created on start-up.,E7,sprint-3,,Done,Medium
+T13,Task,Create the project skeleton,"FastAPI app, config, database session, error handling.",E7,sprint-4,,Done,Medium
+T14,Task,Create the data models,"Advisor, Student, ProjectGroup, Project, AvailabilitySlot, MeetingRequest, Task, Submission, Feedback, SessionToken.",E7,sprint-4,,Done,Medium
+T15,Task,Create the GitHub repository,"Repository with README, .gitignore, requirements.",E7,sprint-4,,Done,Medium
+T16,Task,Connect GitHub to JIRA,Install GitHub for Jira; commit messages contain issue keys.,E7,sprint-4,,To Do,Medium
+T17,Task,Implement business rules as pure functions,"app/rules.py, BR-01..BR-16.",E6,sprint-5,,Done,Medium
+T18,Task,Write the test plan,"docs/03_test_plan.md: levels, techniques, environment, entry/exit criteria.",E6,sprint-6,,Done,Medium
+T19,Task,Unit tests for business rules,"tests/test_rules.py, TC-U01..TC-U17.",E6,sprint-6,,Done,Medium
+T20,Task,Integration tests for all endpoints on PostgreSQL,"tests/test_auth.py, test_groups.py, test_meetings.py, test_tasks.py.",E6,sprint-6,,Done,Medium
+T21,Task,"Static testing: code review, ruff, bandit","docs/06_static_testing.md; 4 review findings, 20 tool findings fixed or triaged.",E6,sprint-6,,Done,Medium
+T22,Task,Traceability matrix,"docs/05_traceability.md, generated from test docstrings; 49/49 requirements.",E6,sprint-6,,Done,Medium
+T23,Task,Regression run after bug fixes,"Full suite after each fix: 90 passed, 96% coverage.",E6,sprint-6,,Done,Medium
+T24,Task,User acceptance testing with demo data,Run UAT-01..UAT-13 in Swagger UI and fill in docs/08_user_acceptance.md.,E6,sprint-6,,To Do,Medium
+T25,Task,Document LLM usage,docs/09_llm_usage.md,E6,sprint-6,,Done,Medium
+B1,Bug,BUG-01: Names made only of spaces are accepted,"Steps: POST /auth/register/student with full_name '   '; POST /groups with name '    '.
+Expected: 422. Actual: 201 Created.
+Severity: Medium. Fix: strip whitespace before length check.
+Re-test: TC-I61 passes; full regression suite passes.",E6,sprint-6,bug,Done,Medium
+B2,Bug,BUG-02: Deleting a slot that has meeting requests crashes the server (500),"Steps: advisor creates slot; student requests it; advisor DELETE /slots/{id}.
+Expected: 409 and the request is kept. Actual: 500 Internal Server Error (NotNullViolation on meeting_requests.slot_id).
+Severity: High. Fix: refuse delete when a request is pending; delete closed requests with the slot.
+Re-test: TC-I62, TC-I64 pass; full regression suite passes.",E6,sprint-6,bug,Done,High
+B3,Bug,BUG-03: Unreviewed older submission stays SUBMITTED forever,"Steps: upload v1, upload v2 before review, GET /tasks/{id}/submissions.
+Expected: v1 marked as replaced. Actual: both SUBMITTED; v1 can never be reviewed.
+Severity: Medium. Fix: new SUPERSEDED state and rule BR-16.
+Re-test: TC-I63 passes; full regression suite passes.",E6,sprint-6,bug,Done,Medium
