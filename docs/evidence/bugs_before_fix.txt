@@ -1,0 +1,19 @@
+E       AssertionError: assert 201 == 422
+E        +  where 201 = <Response [201 Created]>.status_code
+E        +    where <Response [201 Created]> = post('/auth/register/student', json={'student_no': '12345', 'full_name': '   ', 'email': 'ws@test.edu', 'password': 'Password123'})
+E        +      where post = <starlette.testclient.TestClient object at 0x7f6e72cfbcb0>.post
+E           psycopg.errors.NotNullViolation: null value in column "slot_id" of relation "meeting_requests" violates not-null constraint
+E           DETAIL:  Failing row contains (1, null, 1, 1, , PENDING, 2026-11-27 22:51:54.124356+03, null).
+E           sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) null value in column "slot_id" of relation "meeting_requests" violates not-null constraint
+E           DETAIL:  Failing row contains (1, null, 1, 1, , PENDING, 2026-11-27 22:51:54.124356+03, null).
+E           [SQL: UPDATE meeting_requests SET slot_id=%(slot_id)s::INTEGER WHERE meeting_requests.id = %(meeting_requests_id)s::INTEGER]
+E           [parameters: {'slot_id': None, 'meeting_requests_id': 1}]
+E           (Background on this error at: https://sqlalche.me/e/21/gkpj)
+E       AssertionError: assert [(1, 'SUBMITT... 'SUBMITTED')] == [(1, 'SUPERSE... 'SUBMITTED')]
+E         
+E         At index 0 diff: (1, 'SUBMITTED') != (1, 'SUPERSEDED')
+E         Use -v to get more diff
+FAILED tests/test_groups.py::test_whitespace_only_names_rejected - AssertionE...
+FAILED tests/test_meetings.py::test_slot_with_pending_request_cannot_be_deleted
+FAILED tests/test_tasks.py::test_new_upload_supersedes_unreviewed_version - A...
+3 failed, 85 deselected in 1.79s
