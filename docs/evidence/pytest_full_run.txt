@@ -1,0 +1,120 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/venv/bin/python3
+rootdir: /home/claude/advisor-tracker
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 90 items
+tests/test_auth.py::test_register_and_login_student PASSED               [  1%]
+tests/test_auth.py::test_register_and_login_advisor PASSED               [  2%]
+tests/test_auth.py::test_duplicate_email_rejected PASSED                 [  3%]
+tests/test_auth.py::test_invalid_registration_input PASSED               [  4%]
+tests/test_auth.py::test_wrong_password_and_unknown_user_same_error PASSED [  5%]
+tests/test_auth.py::test_wrong_role_login_rejected PASSED                [  6%]
+tests/test_auth.py::test_password_is_not_stored_in_plain_text PASSED     [  7%]
+tests/test_auth.py::test_request_without_token_is_rejected PASSED        [  8%]
+tests/test_auth.py::test_expired_token_is_rejected PASSED                [ 10%]
+tests/test_auth.py::test_logout_invalidates_token PASSED                 [ 11%]
+tests/test_auth.py::test_api_documentation_available PASSED              [ 12%]
+tests/test_auth.py::test_database_is_postgresql_and_students_have_own_table PASSED [ 13%]
+tests/test_groups.py::test_student_creates_group_and_becomes_member PASSED [ 14%]
+tests/test_groups.py::test_second_student_joins_group PASSED             [ 15%]
+tests/test_groups.py::test_third_student_cannot_join PASSED              [ 16%]
+tests/test_groups.py::test_student_cannot_be_in_two_groups PASSED        [ 17%]
+tests/test_groups.py::test_join_missing_group_returns_404 PASSED         [ 18%]
+tests/test_groups.py::test_create_project_with_advisor PASSED            [ 20%]
+tests/test_groups.py::test_create_project_unknown_advisor PASSED         [ 21%]
+tests/test_groups.py::test_update_project PASSED                         [ 22%]
+tests/test_groups.py::test_student_cannot_see_other_group PASSED         [ 23%]
+tests/test_groups.py::test_student_cannot_edit_other_groups_project PASSED [ 24%]
+tests/test_groups.py::test_advisor_sees_only_assigned_groups PASSED      [ 25%]
+tests/test_groups.py::test_student_group_list_shows_only_own_group PASSED [ 26%]
+tests/test_groups.py::test_advisor_cannot_create_group PASSED            [ 27%]
+tests/test_groups.py::test_advisor_list_available_to_students PASSED     [ 28%]
+tests/test_groups.py::test_whitespace_only_names_rejected PASSED         [ 30%]
+tests/test_meetings.py::test_advisor_creates_slot PASSED                 [ 31%]
+tests/test_meetings.py::test_overlapping_slot_rejected PASSED            [ 32%]
+tests/test_meetings.py::test_past_slot_rejected PASSED                   [ 33%]
+tests/test_meetings.py::test_slot_without_timezone_rejected PASSED       [ 34%]
+tests/test_meetings.py::test_student_sees_only_own_advisors_slots PASSED [ 35%]
+tests/test_meetings.py::test_student_without_project_cannot_list_slots PASSED [ 36%]
+tests/test_meetings.py::test_student_requests_meeting PASSED             [ 37%]
+tests/test_meetings.py::test_duplicate_request_rejected PASSED           [ 38%]
+tests/test_meetings.py::test_cannot_request_other_advisors_slot PASSED   [ 40%]
+tests/test_meetings.py::test_approve_rejects_other_pending_requests PASSED [ 41%]
+tests/test_meetings.py::test_booked_slot_cannot_be_requested PASSED      [ 42%]
+tests/test_meetings.py::test_advisor_rejects_request PASSED              [ 43%]
+tests/test_meetings.py::test_decided_request_cannot_be_decided_again PASSED [ 44%]
+tests/test_meetings.py::test_other_advisor_cannot_decide PASSED          [ 45%]
+tests/test_meetings.py::test_student_cancels_pending_request PASSED      [ 46%]
+tests/test_meetings.py::test_cancelled_request_allows_new_request PASSED [ 47%]
+tests/test_meetings.py::test_booked_slot_cannot_be_deleted PASSED        [ 48%]
+tests/test_meetings.py::test_student_cannot_create_slot PASSED           [ 50%]
+tests/test_meetings.py::test_slot_with_pending_request_cannot_be_deleted PASSED [ 51%]
+tests/test_meetings.py::test_slot_with_only_closed_requests_can_be_deleted PASSED [ 52%]
+tests/test_rules.py::test_group_with_one_student_has_room PASSED         [ 53%]
+tests/test_rules.py::test_group_with_two_students_is_full PASSED         [ 54%]
+tests/test_rules.py::test_student_already_in_group_cannot_join_another PASSED [ 55%]
+tests/test_rules.py::test_group_can_only_have_one_project PASSED         [ 56%]
+tests/test_rules.py::test_slot_must_end_after_start[zero-length] PASSED  [ 57%]
+tests/test_rules.py::test_slot_must_end_after_start[end-before-start] PASSED [ 58%]
+tests/test_rules.py::test_slot_must_be_in_future PASSED                  [ 60%]
+tests/test_rules.py::test_slot_overlap[same] PASSED                      [ 61%]
+tests/test_rules.py::test_slot_overlap[partial] PASSED                   [ 62%]
+tests/test_rules.py::test_slot_overlap[adjacent-after] PASSED            [ 63%]
+tests/test_rules.py::test_slot_overlap[adjacent-before] PASSED           [ 64%]
+tests/test_rules.py::test_booked_or_past_slot_cannot_be_requested PASSED [ 65%]
+tests/test_rules.py::test_only_one_open_request_per_group_and_slot PASSED [ 66%]
+tests/test_rules.py::test_only_pending_requests_can_be_decided PASSED    [ 67%]
+tests/test_rules.py::test_task_due_date_must_be_in_future PASSED         [ 68%]
+tests/test_rules.py::test_student_status_change_only_todo_to_in_progress PASSED [ 70%]
+tests/test_rules.py::test_late_flag PASSED                               [ 71%]
+tests/test_rules.py::test_no_new_version_after_approval PASSED           [ 72%]
+tests/test_rules.py::test_file_checks[min] PASSED                        [ 73%]
+tests/test_rules.py::test_file_checks[exact-limit] PASSED                [ 74%]
+tests/test_rules.py::test_file_checks[over-limit] PASSED                 [ 75%]
+tests/test_rules.py::test_file_checks[empty] PASSED                      [ 76%]
+tests/test_rules.py::test_file_checks[no-name] PASSED                    [ 77%]
+tests/test_rules.py::test_only_latest_unreviewed_submission_can_be_reviewed PASSED [ 78%]
+tests/test_rules.py::test_revision_request_needs_comment PASSED          [ 80%]
+tests/test_tasks.py::test_advisor_assigns_task PASSED                    [ 81%]
+tests/test_tasks.py::test_task_due_date_in_past_rejected PASSED          [ 82%]
+tests/test_tasks.py::test_only_groups_advisor_can_assign_tasks PASSED    [ 83%]
+tests/test_tasks.py::test_advisor_edits_and_deletes_task PASSED          [ 84%]
+tests/test_tasks.py::test_task_with_submission_cannot_be_deleted PASSED  [ 85%]
+tests/test_tasks.py::test_student_moves_task_to_in_progress PASSED       [ 86%]
+tests/test_tasks.py::test_progress_summary PASSED                        [ 87%]
+tests/test_tasks.py::test_upload_submission PASSED                       [ 88%]
+tests/test_tasks.py::test_late_submission_is_accepted_and_flagged PASSED [ 90%]
+tests/test_tasks.py::test_empty_and_too_large_files_rejected PASSED      [ 91%]
+tests/test_tasks.py::test_non_member_cannot_upload_or_view PASSED        [ 92%]
+tests/test_tasks.py::test_revision_cycle_keeps_history PASSED            [ 93%]
+tests/test_tasks.py::test_no_upload_after_approval PASSED                [ 94%]
+tests/test_tasks.py::test_reviewed_submission_cannot_be_reviewed_again PASSED [ 95%]
+tests/test_tasks.py::test_other_advisor_cannot_review PASSED             [ 96%]
+tests/test_tasks.py::test_download_returns_original_file PASSED          [ 97%]
+tests/test_tasks.py::test_download_filename_header_injection_neutralised PASSED [ 98%]
+tests/test_tasks.py::test_new_upload_supersedes_unreviewed_version PASSED [100%]
+--- generated xml file: /home/claude/advisor-tracker/docs/evidence/junit.xml ---
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+app/__init__.py               0      0      0      0   100%
+app/config.py                 5      0      0      0   100%
+app/db.py                    13      0      0      0   100%
+app/deps.py                  62      3     28      3    93%   43, 47, 66
+app/errors.py                20      0      0      0   100%
+app/main.py                  18      1      0      0    94%   40
+app/models.py               128      0      0      0   100%
+app/routers/__init__.py       0      0      0      0   100%
+app/routers/auth.py          59      1     12      2    96%   40, 93->exit
+app/routers/groups.py        84      2     14      3    95%   123, 125->127, 128
+app/routers/meetings.py     116      6     36      6    92%   35, 75, 77, 95, 119, 133
+app/routers/tasks.py        113      2     18      4    95%   101->104, 104->106, 107, 197
+app/rules.py                 61      0     40      0   100%
+app/schemas.py              143      0      2      0   100%
+app/security.py              21      3      2      1    83%   24-25, 27
+---------------------------------------------------------------------
+TOTAL                       843     18    152     19    96%
+============================= 90 passed in 19.96s ==============================

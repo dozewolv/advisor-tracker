@@ -1,0 +1,22 @@
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+app/__init__.py               0      0      0      0   100%
+app/config.py                 5      0      0      0   100%
+app/db.py                    13      0      0      0   100%
+app/deps.py                  62      3     28      3    93%   43, 47, 66
+app/errors.py                20      0      0      0   100%
+app/main.py                  18      1      0      0    94%   40
+app/models.py               127      0      0      0   100%
+app/routers/__init__.py       0      0      0      0   100%
+app/routers/auth.py          59      1     12      2    96%   40, 93->exit
+app/routers/groups.py        84      2     14      3    95%   123, 125->127, 128
+app/routers/meetings.py     114      6     34      6    92%   35, 75, 77, 93, 117, 131
+app/routers/tasks.py        110      2     14      4    95%   101->104, 104->106, 107, 193
+app/rules.py                 61      0     40      0   100%
+app/schemas.py              138      0      2      0   100%
+app/security.py              21      3      2      1    83%   24-25, 27
+---------------------------------------------------------------------
+TOTAL                       832     18    146     19    96%
+85 passed in 19.16s
