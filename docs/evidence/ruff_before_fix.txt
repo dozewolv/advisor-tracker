@@ -1,0 +1,19 @@
+app/deps.py:38:62: UP017 [*] Use `datetime.UTC` alias
+app/models.py:30:25: UP017 [*] Use `datetime.UTC` alias
+app/models.py:33:7: UP042 Class Role inherits from both `str` and `enum.Enum`
+app/models.py:38:7: UP042 Class MeetingStatus inherits from both `str` and `enum.Enum`
+app/models.py:45:7: UP042 Class TaskStatus inherits from both `str` and `enum.Enum`
+app/models.py:51:7: UP042 Class SubmissionStatus inherits from both `str` and `enum.Enum`
+app/models.py:57:7: UP042 Class ReviewDecision inherits from both `str` and `enum.Enum`
+app/routers/auth.py:79:37: UP017 [*] Use `datetime.UTC` alias
+app/routers/groups.py:141:24: UP017 [*] Use `datetime.UTC` alias
+app/routers/meetings.py:20:25: UP017 [*] Use `datetime.UTC` alias
+app/routers/tasks.py:46:25: UP017 [*] Use `datetime.UTC` alias
+app/schemas.py:43:23: S105 Possible hardcoded password assigned to: "token_type"
+tests/conftest.py:55:25: UP017 [*] Use `datetime.UTC` alias
+tests/test_auth.py:79:68: UP017 [*] Use `datetime.UTC` alias
+tests/test_rules.py:15:43: UP017 [*] Use `datetime.UTC` alias
+tests/test_tasks.py:81:79: UP017 [*] Use `datetime.UTC` alias
+tests/test_tasks.py:108:80: UP017 [*] Use `datetime.UTC` alias
+Found 17 errors.
+[*] 11 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).
