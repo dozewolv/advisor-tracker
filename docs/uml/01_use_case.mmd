@@ -1,0 +1,39 @@
+%% Use case diagram (drawn as a flowchart: Mermaid has no native use case type)
+flowchart LR
+    Student([👤 Student])
+    Advisor([👤 Advisor])
+
+    subgraph SYS[Advisor Tracker]
+        direction TB
+        subgraph S1[Group and project]
+            UC2((Create group))
+            UC3((Join group, max 2))
+            UC4((Create / edit project,<br/>pick advisor))
+        end
+        subgraph S2[Meetings]
+            UC5((View advisor's slots))
+            UC6((Request meeting))
+            UC7((Cancel pending request))
+            UC12((Manage availability slots))
+            UC13((Approve / reject request))
+        end
+        subgraph S3[Tasks and submissions]
+            UC9((Start task))
+            UC10((Upload submission))
+            UC14((Assign / edit / delete task))
+            UC15((Review submission))
+            UC16((Download file))
+        end
+        subgraph S4[Shared]
+            UC1((Register / log in))
+            UC8((View tasks and progress))
+            UC11((View submission history<br/>and feedback))
+        end
+    end
+
+    Student --- UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC9 & UC10
+    Student --- UC1 & UC8 & UC11 & UC16
+    UC12 & UC13 & UC14 & UC15 --- Advisor
+    UC1 & UC8 & UC11 & UC16 --- Advisor
+    UC6 -. «include» .-> UC5
+    UC15 -. «include» .-> UC16

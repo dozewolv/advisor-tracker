@@ -1,0 +1,94 @@
+erDiagram
+    ADVISORS ||--o{ PROJECTS : supervises
+    ADVISORS ||--o{ AVAILABILITY_SLOTS : offers
+    ADVISORS ||--o{ TASKS : creates
+    ADVISORS ||--o{ FEEDBACK : writes
+    PROJECT_GROUPS ||--o{ STUDENTS : "has (max 2)"
+    PROJECT_GROUPS ||--o| PROJECTS : has
+    PROJECT_GROUPS ||--o{ MEETING_REQUESTS : makes
+    PROJECT_GROUPS ||--o{ TASKS : "is assigned"
+    AVAILABILITY_SLOTS ||--o{ MEETING_REQUESTS : "requested for"
+    STUDENTS ||--o{ MEETING_REQUESTS : "requested by"
+    STUDENTS ||--o{ SUBMISSIONS : uploads
+    TASKS ||--o{ SUBMISSIONS : "has versions"
+    SUBMISSIONS ||--o{ FEEDBACK : receives
+
+    ADVISORS {
+        int id PK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        timestamptz created_at
+    }
+    STUDENTS {
+        int id PK
+        varchar student_no UK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        int group_id FK "nullable"
+        timestamptz created_at
+    }
+    PROJECT_GROUPS {
+        int id PK
+        varchar name
+        int created_by_student_id
+        timestamptz created_at
+    }
+    PROJECTS {
+        int id PK
+        int group_id FK,UK
+        int advisor_id FK
+        varchar title
+        text description
+    }
+    AVAILABILITY_SLOTS {
+        int id PK
+        int advisor_id FK
+        timestamptz start_at
+        timestamptz end_at
+    }
+    MEETING_REQUESTS {
+        int id PK
+        int slot_id FK
+        int group_id FK
+        int requested_by_student_id FK
+        text note
+        meeting_status status
+        timestamptz decided_at
+    }
+    TASKS {
+        int id PK
+        int group_id FK
+        int advisor_id FK
+        varchar title
+        text description
+        timestamptz due_date
+        task_status status
+    }
+    SUBMISSIONS {
+        int id PK
+        int task_id FK
+        int student_id FK
+        int version "UK with task_id"
+        varchar filename
+        int size_bytes
+        bytea content
+        timestamptz submitted_at
+        boolean is_late
+        submission_status status
+    }
+    FEEDBACK {
+        int id PK
+        int submission_id FK
+        int advisor_id FK
+        review_decision decision
+        text comment
+        timestamptz created_at
+    }
+    SESSION_TOKENS {
+        varchar token_hash PK
+        user_role role
+        int user_id
+        timestamptz expires_at
+    }

@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> PENDING : student requests slot
+    PENDING --> APPROVED : advisor approves
+    PENDING --> REJECTED : advisor rejects
+    PENDING --> REJECTED : another request for the same slot is approved
+    PENDING --> CANCELLED : student cancels
+    APPROVED --> [*]
+    REJECTED --> [*]
+    CANCELLED --> [*]
+    note right of APPROVED : final - BR-08

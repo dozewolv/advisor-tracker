@@ -1,0 +1,16 @@
+stateDiagram-v2
+    state "Task" as T {
+        [*] --> TODO : advisor assigns
+        TODO --> IN_PROGRESS : student starts or uploads
+        IN_PROGRESS --> DONE : a submission is approved
+        DONE --> [*]
+    }
+    state "Submission version" as SV {
+        [*] --> SUBMITTED : student uploads
+        SUBMITTED --> APPROVED : advisor approves
+        SUBMITTED --> REVISION_REQUESTED : advisor requests revision (comment required)
+        SUBMITTED --> SUPERSEDED : newer version uploaded before review
+        APPROVED --> [*] : no more uploads (BR-12)
+        REVISION_REQUESTED --> [*] : student uploads next version
+        SUPERSEDED --> [*]
+    }

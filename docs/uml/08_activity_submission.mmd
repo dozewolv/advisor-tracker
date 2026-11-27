@@ -1,0 +1,14 @@
+flowchart TD
+    A([Advisor assigns task]) --> B[Student works on task]
+    B --> C[Student uploads file]
+    C --> D{File valid?<br/>name, not empty, max 10 MB}
+    D -- no --> E[400 error shown] --> B
+    D -- yes --> F{Task already approved?}
+    F -- yes --> G[409: upload blocked] --> Z([End])
+    F -- no --> H[Save new version<br/>mark late if after due date<br/>older unreviewed version -> SUPERSEDED]
+    H --> I[Advisor reviews latest version]
+    I --> J{Decision}
+    J -- approve --> K[Submission APPROVED<br/>Task DONE] --> Z
+    J -- revision --> L{Comment given?}
+    L -- no --> M[400: comment required] --> I
+    L -- yes --> N[REVISION_REQUESTED + feedback saved] --> B

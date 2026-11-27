@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor S as Student
+    actor A as Advisor
+    participant API as Advisor Tracker API
+    participant DB as PostgreSQL
+
+    A->>API: POST /groups/{id}/tasks {title, description, due_date}
+    API->>API: check group advisor, BR-09 (future due date)
+    API->>DB: INSERT tasks (TODO)
+    API-->>A: 201 task
+
+    S->>API: POST /tasks/{id}/submissions (file)
+    API->>API: check member, BR-12 (not approved yet), NFR-04 (size, not empty)
+    API->>DB: older SUBMITTED versions -> SUPERSEDED (BR-16)
+    API->>DB: INSERT submissions (version n, is_late per BR-11)
+    API-->>S: 201 version n
+
+    A->>API: POST /submissions/{id}/review {decision, comment}
+    API->>API: check BR-13 (latest, unreviewed), BR-14 (comment for revision)
+    alt APPROVED
+        API->>DB: submission APPROVED, task DONE
+    else REVISION_REQUESTED
+        API->>DB: submission REVISION_REQUESTED
+    end
+    API->>DB: INSERT feedback
+    API-->>A: 200 submission with feedback
+    S->>API: GET /tasks/{id}/submissions
+    API-->>S: 200 full history with feedback (BR-15)

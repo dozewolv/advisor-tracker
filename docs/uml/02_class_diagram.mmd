@@ -1,0 +1,102 @@
+classDiagram
+    direction LR
+    class Student {
+        +int id
+        +string studentNo
+        +string fullName
+        +string email
+        -string passwordHash
+        +int? groupId
+    }
+    class Advisor {
+        +int id
+        +string fullName
+        +string email
+        -string passwordHash
+    }
+    class ProjectGroup {
+        +int id
+        +string name
+        +int createdByStudentId
+        +addStudent(Student) «max 2»
+    }
+    class Project {
+        +int id
+        +string title
+        +string description
+    }
+    class AvailabilitySlot {
+        +int id
+        +datetime startAt
+        +datetime endAt
+        +isBooked() bool
+    }
+    class MeetingRequest {
+        +int id
+        +string note
+        +MeetingStatus status
+        +datetime decidedAt
+        +approve()
+        +reject()
+        +cancel()
+    }
+    class Task {
+        +int id
+        +string title
+        +string description
+        +datetime dueDate
+        +TaskStatus status
+    }
+    class Submission {
+        +int id
+        +int version
+        +string filename
+        +int sizeBytes
+        +datetime submittedAt
+        +bool isLate
+        +SubmissionStatus status
+    }
+    class Feedback {
+        +int id
+        +ReviewDecision decision
+        +string comment
+        +datetime createdAt
+    }
+    class MeetingStatus {
+        <<enumeration>>
+        PENDING
+        APPROVED
+        REJECTED
+        CANCELLED
+    }
+    class TaskStatus {
+        <<enumeration>>
+        TODO
+        IN_PROGRESS
+        DONE
+    }
+    class SubmissionStatus {
+        <<enumeration>>
+        SUBMITTED
+        APPROVED
+        REVISION_REQUESTED
+        SUPERSEDED
+    }
+    class ReviewDecision {
+        <<enumeration>>
+        APPROVED
+        REVISION_REQUESTED
+    }
+
+    ProjectGroup "0..1" o-- "1..2" Student : members
+    ProjectGroup "1" -- "0..1" Project : has
+    Advisor "1" -- "0..*" Project : supervises
+    Advisor "1" *-- "0..*" AvailabilitySlot : offers
+    AvailabilitySlot "1" *-- "0..*" MeetingRequest : requested for
+    ProjectGroup "1" -- "0..*" MeetingRequest : makes
+    ProjectGroup "1" *-- "0..*" Task : assigned
+    Advisor "1" -- "0..*" Task : creates
+    Task "1" *-- "0..*" Submission : versions
+    Student "1" -- "0..*" Submission : uploads
+    Submission "1" *-- "0..*" Feedback : reviewed by
+    Advisor "1" -- "0..*" Feedback : writes

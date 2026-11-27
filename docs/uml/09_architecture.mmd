@@ -1,0 +1,17 @@
+flowchart LR
+    U[Browser / Swagger UI<br/>or any HTTP client] -->|HTTPS + Bearer token| API
+    subgraph Docker[docker compose]
+        subgraph APP[app container: Python 3.12]
+            API[FastAPI routers<br/>auth, groups, meetings, tasks]
+            DEPS[deps.py<br/>authentication + authorization]
+            RULES[rules.py<br/>business rules BR-01..BR-16]
+            ORM[SQLAlchemy models]
+            API --> DEPS
+            API --> RULES
+            API --> ORM
+        end
+        DB[(PostgreSQL 16<br/>advisor_tracker<br/>advisor_tracker_test)]
+        ORM --> DB
+    end
+    T[pytest: 89 tests<br/>unit + integration] -.-> RULES
+    T -.-> API

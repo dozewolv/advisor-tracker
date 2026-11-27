@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor S as Student
+    actor A as Advisor
+    participant API as Advisor Tracker API
+    participant DB as PostgreSQL
+
+    A->>API: POST /slots {start_at, end_at}
+    API->>API: check BR-04 (future, end after start), BR-05 (no overlap)
+    API->>DB: INSERT availability_slots
+    API-->>A: 201 slot
+
+    S->>API: GET /slots
+    API->>DB: slots of the group's advisor (future only)
+    API-->>S: 200 list with is_booked
+
+    S->>API: POST /meetings {slot_id, note}
+    API->>DB: SELECT slot FOR UPDATE
+    API->>API: check advisor matches, BR-06 (not booked, future), BR-07 (no open request)
+    API->>DB: INSERT meeting_requests (PENDING)
+    API-->>S: 201 PENDING
+
+    A->>API: POST /meetings/{id}/approve
+    API->>API: check owner, BR-08 (PENDING), BR-06
+    API->>DB: UPDATE request = APPROVED
+    API->>DB: UPDATE other PENDING requests for this slot = REJECTED
+    API-->>A: 200 APPROVED
+    S->>API: GET /meetings
+    API-->>S: 200 status APPROVED
